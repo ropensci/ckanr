@@ -1,7 +1,5 @@
 context("coverage100 admin/ds")
 
-skip_on_cran()
-
 C2 <- '{"success":true,"result":{"id":"test-id","name":"test-name"}}'
 C2LIST <- '{"success":true,"result":[{"id":"v1","name":"n1"}]}'
 

@@ -1,7 +1,5 @@
 context("activity offline validation")
 
-skip_on_cran()
-
 test_that("activity_create validates data argument offline", {
   expect_error(
     activity_create("u1", "o1", "changed package", data = 123),

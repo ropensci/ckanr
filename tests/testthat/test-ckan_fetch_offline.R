@@ -1,7 +1,5 @@
 context("ckan_fetch offline")
 
-skip_on_cran()
-
 test_that("ckan_fetch validates x length, store and format", {
   expect_error(ckan_fetch(c("a.csv", "b.csv")), "`x` must be length 1")
   expect_error(

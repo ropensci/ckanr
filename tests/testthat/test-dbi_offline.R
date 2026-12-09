@@ -1,6 +1,5 @@
 context("dbi offline")
 
-skip_on_cran()
 skip_if_not_installed("DBI")
 
 test_that(".read_only always errors", {

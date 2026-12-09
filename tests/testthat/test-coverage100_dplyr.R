@@ -1,6 +1,5 @@
 context("coverage100 dplyr/dbi")
 
-skip_on_cran()
 skip_if_not_installed("DBI")
 skip_if_not_installed("dplyr")
 skip_if_not_installed("dbplyr")

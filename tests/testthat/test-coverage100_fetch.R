@@ -1,7 +1,5 @@
 context("coverage100 fetch/verb")
 
-skip_on_cran()
-
 test_that("ckan_fetch zip and disk branches", {
   # zip branch: mock fetch_GET to return two csv paths
   f1 <- tempfile(fileext = ".csv")

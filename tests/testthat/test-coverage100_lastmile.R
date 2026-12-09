@@ -1,7 +1,5 @@
 context("coverage100 last mile")
 
-skip_on_cran()
-
 C <- '{"success":true,"result":{"id":"x1","name":"n1"}}'
 
 test_that("files accept ckan_file objects", {

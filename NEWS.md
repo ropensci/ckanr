@@ -9,6 +9,7 @@ ckanr 0.9.1
   and fetch progress.
 * Add offline tests for the read-only dplyr write path (`copy_to()`) and for
   `dplyr::collect()` running through the DBI layer.
+* Run the mocked offline tests on CRAN instead of skipping them.
 * Export `TEST_DPLYR_INTERFACE` from the devcontainer attach script so the
   dplyr interface tests run locally instead of skipping.
 * Add a pre-commit configuration that runs the Air R formatter

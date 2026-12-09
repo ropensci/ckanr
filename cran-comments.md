@@ -10,8 +10,10 @@
 0 errors | 0 warnings | 0 notes
 
 `R CMD check --as-cran` was run on the built source tarball.
-Tests that need a live CKAN instance skip when no instance is configured;
-the GitHub Actions matrix runs them against CKAN 2.9 to 2.12.
+Mocked offline tests run on CRAN without a network connection or a CKAN
+instance: 582 test expectations run and 81 skip. Tests that need a live
+CKAN instance skip when no instance is configured; the GitHub Actions
+matrix runs them against CKAN 2.9 to 2.12.
 The suggested package `arrow` was not installed for the local check, so R
 reported it as unavailable; no example, test, or vignette requires it.
 

@@ -1,7 +1,5 @@
 context("patch/update offline validation")
 
-skip_on_cran()
-
 test_that("package_patch requires id when x lacks one", {
   expect_error(
     package_patch(

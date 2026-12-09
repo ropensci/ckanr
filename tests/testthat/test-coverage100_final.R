@@ -1,7 +1,5 @@
 context("coverage100 final")
 
-skip_on_cran()
-
 C <- '{"success":true,"result":{"id":"x1","name":"n1","title":"T","total":0,"records":[],"fields":[{"id":"a","type":"text"}]}}'
 
 test_that("activity_create/send/delete_all/counts as variants", {

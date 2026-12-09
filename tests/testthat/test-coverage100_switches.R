@@ -1,7 +1,5 @@
 context("coverage100 switches")
 
-skip_on_cran()
-
 CANNED <- '{"success":true,"result":{"id":"test-id","name":"test-name","title":"Test","total":0,"records":[],"fields":[{"id":"a","type":"text"}],"owner_org":"org1","organization":{"id":"org1"},"owner_type":"package","owner_id":"p1","storage":"default","size":1}}'
 CANNED_LIST <- '{"success":true,"result":[{"id":"v1","name":"n1"}]}'
 

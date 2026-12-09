@@ -1,7 +1,5 @@
 context("as_ckan offline coercion")
 
-skip_on_cran()
-
 test_that("as.ckan_package list coercion, predicates and print work offline", {
   pkg <- list(
     id = "pkg-123",

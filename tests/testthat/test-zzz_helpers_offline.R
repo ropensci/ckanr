@@ -1,7 +1,5 @@
 context("zzz helpers offline")
 
-skip_on_cran()
-
 test_that("cc filters NULLs and ck returns action path", {
   expect_identical(ckanr:::cc(list(a = 1, b = NULL, c = 2)), list(a = 1, c = 2))
   expect_identical(ckanr:::ck(), "api/3/action")
