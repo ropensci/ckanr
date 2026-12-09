@@ -505,6 +505,9 @@ skip_if_ckan_below <- function(url, version) {
 activity_plugin_enabled <- local({
   cache <- new.env(parent = emptyenv())
   function(url) {
+    if (!nzchar(url)) {
+      return(FALSE)
+    }
     cached <- get0(url, envir = cache, inherits = FALSE)
     if (!is.null(cached)) {
       return(cached)

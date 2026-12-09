@@ -70,6 +70,7 @@ persist_renv_var "CKANR_TEST_URL" "${CKANR_TEST_URL}" ~/.Renviron
 persist_renv_var "CKANR_TEST_KEY" "${CKANR_TEST_KEY}" ~/.Renviron
 persist_renv_var "CODESPACE_NAME" "${CODESPACE_NAME}" ~/.Renviron
 persist_renv_var "CKANR_ALLOW_PURGE_TESTS" "TRUE" ~/.Renviron
+persist_renv_var "TEST_DPLYR_INTERFACE" "true" ~/.Renviron
 persist_renv_var "CKANR_BROWSER_URL" "${CODESPACE_PUBLIC_URL}" ~/.Renviron
 echo "Environment variables persisted to ~/.Renviron for R sessions"
 

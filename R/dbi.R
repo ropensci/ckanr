@@ -2,6 +2,16 @@
   stop(sprintf("(%s) This interface is read-only currently", fname))
 }
 
+.transactions_unsupported <- function(fname) {
+  stop(
+    sprintf(
+      "(%s) The CKAN DataStore interface is read-only: transactions are not supported",
+      fname
+    ),
+    call. = FALSE
+  )
+}
+
 ## DBI Interface
 
 setClass("CKANDriver", representation("DBIDriver"))
@@ -302,7 +312,10 @@ setMethod(
 
 
 setMethod("dbCallProc", "CKANConnection", def = function(conn, ...) {
-  stop("TODO: dbCallProc")
+  stop(
+    "Stored procedures are not supported by the CKAN DataStore interface",
+    call. = FALSE
+  )
 })
 
 setMethod(
@@ -312,13 +325,17 @@ setMethod(
   valueClass = "logical"
 )
 
-setMethod("dbCommit", "CKANConnection", def = function(conn, ...) {
-  stop("TODO: dbCommit")
-})
+setMethod(
+  "dbCommit",
+  "CKANConnection",
+  def = function(conn, ...) .transactions_unsupported("dbCommit")
+)
 
-setMethod("dbRollback", "CKANConnection", def = function(conn, ...) {
-  stop("TODO: dbRollback")
-})
+setMethod(
+  "dbRollback",
+  "CKANConnection",
+  def = function(conn, ...) .transactions_unsupported("dbRollback")
+)
 
 setMethod(
   "dbClearResult",
@@ -444,5 +461,18 @@ setMethod("dbBind", "CKANResult", def = function(res, params, ...) {
 })
 
 setMethod("summary", "CKANResult", def = function(object, ...) {
-  stop("TODO: summary.CKANResult")
+  info <- object@value
+  sql <- if (is.null(info$sql)) "<unknown>" else info$sql
+  cat(
+    "CKAN DataStore SQL result\n",
+    sprintf("  statement: %s\n", sql),
+    sprintf("  fields: %d\n", nrow(info$fields)),
+    sprintf(
+      "  rows fetched: %d of %d\n",
+      object@cache$fetch,
+      nrow(info$records)
+    ),
+    sep = ""
+  )
+  invisible(object)
 })

@@ -1,6 +1,17 @@
 ckanr (development version)
 ==============================
 
+### MAINTENANCE
+
+* Replace the remaining `TODO` stubs in the DBI layer: `dbCallProc()`,
+  `dbCommit()`, and `dbRollback()` now fail with explicit "not supported"
+  messages, and `summary()` on a `CKANResult` reports the statement, fields,
+  and fetch progress.
+* Add offline tests for the read-only dplyr write path (`copy_to()`) and for
+  `dplyr::collect()` running through the DBI layer.
+* Export `TEST_DPLYR_INTERFACE` from the devcontainer attach script so the
+  dplyr interface tests run locally instead of skipping.
+
 ckanr 0.9.1
 ===========
 ### MAINTENANCE

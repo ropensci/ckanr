@@ -134,6 +134,32 @@ test_that("dplyr backend methods", {
   )
 })
 
+test_that("dplyr copy_to fails closed (read-only)", {
+  drv <- new("CKANDriver")
+  con <- DBI::dbConnect(drv, url = "https://demo.ckan.org", key = "k")
+  expect_error(
+    dplyr::copy_to(con, data.frame(x = 1), name = "ckanr_copy"),
+    "read-only"
+  )
+})
+
+test_that("dplyr collect runs through the DBI layer", {
+  con <- DBI::dbConnect(new("CKANDriver"), url = "https://demo.ckan.org")
+  fields <- data.frame(id = "x", type = "integer", stringsAsFactors = FALSE)
+  records <- data.frame(x = 1L, stringsAsFactors = FALSE)
+  testthat::with_mocked_bindings(
+    ds_search_sql = function(...) {
+      list(fields = fields, records = records, sql = "SELECT 1 AS x")
+    },
+    .package = "ckanr",
+    {
+      tbl_obj <- dplyr::tbl(con, from = dbplyr::sql("SELECT 1 AS x"))
+      out <- dplyr::collect(tbl_obj)
+    }
+  )
+  expect_identical(as.data.frame(out), records)
+})
+
 test_that("resource_update pick_type remaining", {
   expect_identical(ckanr:::pick_type("text/plain"), "txt")
   expect_identical(

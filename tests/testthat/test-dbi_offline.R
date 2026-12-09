@@ -52,6 +52,9 @@ test_that("CKANResult initialize/fetch lifecycle works offline", {
     sql = 'SELECT * FROM "tbl" LIMIT 2'
   )
   res <- new("CKANResult", value = value)
+  summary_lines <- capture.output(summary(res))
+  expect_true(any(grepl("CKAN DataStore SQL result", summary_lines)))
+  expect_true(any(grepl("rows fetched: 0 of 2", summary_lines)))
   expect_equal(DBI::dbGetRowsAffected(res), 2)
   expect_equal(DBI::dbGetRowCount(res), 2)
   expect_false(DBI::dbHasCompleted(res))
@@ -66,7 +69,15 @@ test_that("CKANResult initialize/fetch lifecycle works offline", {
   expect_true(is.list(DBI::dbGetException(res)))
   expect_error(DBI::dbBind(res, list()), "does not support parameter binding")
   expect_true(DBI::dbClearResult(res))
-  expect_error(summary(res), "TODO")
+  expect_true(any(grepl("rows fetched: 2 of 2", capture.output(summary(res)))))
+  capture.output(ret <- summary(res))
+  expect_s4_class(ret, "CKANResult")
+  # results without a statement still summarize
+  no_sql <- new(
+    "CKANResult",
+    value = list(fields = fields, records = value$records)
+  )
+  expect_true(any(grepl("<unknown>", capture.output(summary(no_sql)))))
 
   # empty records get typed empty data.frame
   value2 <- list(
@@ -92,9 +103,9 @@ test_that("CKAN read-only DBI methods fail clearly offline", {
   )
   expect_error(DBI::dbRemoveTable(con, "t"), "read-only")
   expect_error(DBI::dbBegin(con), "read-only")
-  expect_error(suppressWarnings(DBI::dbCallProc(con)), "TODO")
-  expect_error(DBI::dbCommit(con), "TODO")
-  expect_error(DBI::dbRollback(con), "TODO")
+  expect_error(suppressWarnings(DBI::dbCallProc(con)), "not supported")
+  expect_error(DBI::dbCommit(con), "transactions are not supported")
+  expect_error(DBI::dbRollback(con), "transactions are not supported")
   expect_true(is.list(DBI::dbGetException(con)))
   expect_silent(summary(con))
 })
