@@ -1,5 +1,5 @@
-ckanr (development version)
-==============================
+ckanr 0.9.1
+===========
 
 ### MAINTENANCE
 
@@ -11,11 +11,6 @@ ckanr (development version)
   `dplyr::collect()` running through the DBI layer.
 * Export `TEST_DPLYR_INTERFACE` from the devcontainer attach script so the
   dplyr interface tests run locally instead of skipping.
-
-ckanr 0.9.1
-===========
-### MAINTENANCE
-
 * Add a pre-commit configuration that runs the Air R formatter
   (`air-format`) and standard hygiene hooks on changed files.
   Run `pre-commit install` once per clone to enable it.

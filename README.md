@@ -7,7 +7,7 @@ ckanr
 [![R-check](https://github.com/ropensci/ckanr/actions/workflows/R-check.yaml/badge.svg)](https://github.com/ropensci/ckanr/actions/workflows/R-check.yaml)
 [![rstudio mirror downloads](https://cranlogs.r-pkg.org/badges/ckanr?color=FAB657)](https://github.com/r-hub/cranlogs.app)
 [![cran version](https://www.r-pkg.org/badges/version/ckanr)](https://cran.r-project.org/package=ckanr)
-[![codecov](https://codecov.io/gh/ropensci/ckanr/branch/main/graph/badge.svg?token=96K7ZIOmCB)](https://codecov.io/gh/ropensci/ckanr)
+[![codecov](https://codecov.io/gh/ropensci/ckanr/branch/main/graph/badge.svg?token=96K7ZIOmCB)](https://app.codecov.io/gh/ropensci/ckanr)
 
 `ckanr` is an R client package for the [CKAN API](https://ckan.org/).
 R users use it with CKAN data portals to read, write, and manage datasets.

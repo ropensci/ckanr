@@ -1,13 +1,23 @@
 ## Test environments
 
+* local: R 4.6.1, Ubuntu 24.04 (x86_64-pc-linux-gnu)
 * GitHub Codespaces uses the Devcontainer setup. It provides a disposable CKAN 2.9, 2.10, 2.11, or 2.12 instance.
 * GitHub Actions runs tests against CKAN 2.9, 2.10, 2.11, and 2.12 on ubuntu-latest (24.04)
 * GitHub Actions runs tests without a live CKAN on windows-latest and macOS-latest
-* win-builder
 
 ## R CMD check results
 
 0 errors | 0 warnings | 0 notes
+
+`R CMD check --as-cran` was run on the built source tarball.
+Tests that need a live CKAN instance skip when no instance is configured;
+the GitHub Actions matrix runs them against CKAN 2.9 to 2.12.
+The suggested package `arrow` was not installed for the local check, so R
+reported it as unavailable; no example, test, or vignette requires it.
+
+The previous CRAN release was 0.7.0 (2023-03-17). Versions 0.8.0 to 0.9.0
+were developed on GitHub without a CRAN submission, so the version jump in
+this release is intentional.
 
 Maintainer: 'Florian Mayer <Florian.Wendelin.Mayer@gmail.com>'
 
@@ -19,7 +29,7 @@ Old maintainer:
 
 ## Reverse dependencies
 
-We checked 1 reverse dependencies, comparing R CMD check results across CRAN and dev versions of this package.
+We checked 1 reverse dependency, comparing R CMD check results across CRAN and dev versions of this package.
 
  * We saw 0 new problems
   * We failed to check 0 packages
