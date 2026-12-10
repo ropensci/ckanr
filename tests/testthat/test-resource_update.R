@@ -14,6 +14,7 @@ path <- system.file("examples", "actinidiaceae.csv", package = "ckanr")
 # Set CKAN connection from ckanr_settings
 url <- get_test_url()
 key <- get_test_key()
+check_ckan(url)
 did <- get_test_did()
 tt <- tryCatch(package_show(did, key = key, url = url), error = function(e) e)
 if (inherits(tt, "error")) {
