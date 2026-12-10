@@ -30,9 +30,9 @@ jobs:
         - { os: windows-latest, r: 'release'}   # r-release-windows-x86_64
         - { os: windows-latest, r: 'devel'}     # r-devel-windows-x86_64
         - { os: windows-latest, r: 'oldrel'}    # r-oldrel-windows-x86_64
-        # TODO: back to 'release' once RSPM serves working R 4.6 macOS
-        # binaries again (readxl and sf archives fail to extract).
-        - { os: macOS-latest, r: '4.5'}         # r-release-macos-arm64
+        # R-release is 4.6; the readxl/sf RSPM binary failure that pinned
+        # this row to 4.5 may be fixed now. R-oldrel keeps 4.5 covered.
+        - { os: macOS-latest, r: 'release'}     # r-release-macos-arm64
         - { os: macOS-latest, r: 'oldrel'}      # r-oldrel-macos-arm64
         - { os: macos-15-intel, r: '4.5'}       # r-release-macos-x86_64
         # - { os: ubuntu-latest, r: 'release', ckan-version: '2.7', ckan-pg-version: '2.7', solr-version: 2.7}
