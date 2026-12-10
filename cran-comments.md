@@ -5,7 +5,7 @@
 * GitHub Codespaces: Devcontainer with a disposable CKAN 2.9, 2.10, 2.11,
   or 2.12 instance
 * GitHub Actions, ubuntu-latest: R-release against CKAN 2.9, 2.10, 2.11,
-  and 2.12; R-devel against CKAN 2.11
+  and 2.12; R-devel against CKAN 2.12
 * GitHub Actions, windows-latest: R-release, R-devel, and R-oldrel
 * GitHub Actions, macOS arm64 (macos-latest): R-release and R-oldrel
 * GitHub Actions, macOS x86_64 (macos-15-intel): R-release
