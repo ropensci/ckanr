@@ -23,9 +23,10 @@ runs them against CKAN 2.9 to 2.12.
 installed for the local check, so R reported it as unavailable; no test,
 example, or vignette requires it.
 
-The previous CRAN release was 0.7.0 (2023-03-17). Versions 0.8.0 to 0.9.0
-were developed on GitHub without a CRAN submission, so the version jump in
-this release is intentional.
+The previous CRAN release was 0.7.0 (2023-03-17). Versions 0.8.0 to 0.9.1
+were developed on GitHub without a CRAN submission. This release is
+versioned 1.0.0: the API surface is stable and 0.9.1 was never published,
+so the version jump is intentional.
 
 Maintainer: 'Florian Mayer <Florian.Wendelin.Mayer@gmail.com>'
 

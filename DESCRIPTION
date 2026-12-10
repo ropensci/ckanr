@@ -5,7 +5,7 @@ Description: Client for the Comprehensive Knowledge Archive Network
     Includes interface to 'CKAN' 'APIs' for search, list, show for packages,
     organizations, and resources. In addition, provides an interface to the
     'datastore' extension.
-Version: 0.9.1
+Version: 1.0.0
 Authors@R: c(
     person("Scott", "Chamberlain",
         role = c("aut", "cph"),

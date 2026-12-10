@@ -1,4 +1,4 @@
-ckanr 0.9.1
+ckanr 1.0.0
 ===========
 
 ### MAINTENANCE
