@@ -1,25 +1,33 @@
 # Platform
 
-|field    |value                                                                                       |
-|:--------|:-------------------------------------------------------------------------------------------|
-|version  |R version 4.2.2 (2022-10-31)                                                                |
-|os       |macOS Big Sur 11.2.3                                                                        |
-|system   |x86_64, darwin17.0                                                                          |
-|ui       |RStudio                                                                                     |
-|language |(EN)                                                                                        |
-|collate  |en_US.UTF-8                                                                                 |
-|ctype    |en_US.UTF-8                                                                                 |
-|tz       |America/Sao_Paulo                                                                           |
-|date     |2023-03-16                                                                                  |
-|rstudio  |2022.12.0+353 Elsbeth Geranium (desktop)                                                    |
-|pandoc   |2.19.2 @ /Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/ (via rmarkdown) |
+|field    |value                          |
+|:--------|:------------------------------|
+|version  |R version 4.6.1 (2026-06-24)   |
+|os       |Ubuntu 24.04.4 LTS             |
+|system   |x86_64, linux-gnu              |
+|ui       |X11                            |
+|language |en_GB.UTF-8                    |
+|collate  |en_GB.UTF-8                    |
+|ctype    |en_GB.UTF-8                    |
+|tz       |Etc/UTC                        |
+|date     |2026-12-10                     |
+|pandoc   |3.10 @ /usr/bin/pandoc         |
+|quarto   |1.11.5 @ /usr/local/bin/quarto |
 
 # Dependencies
 
 |package |old   |new   |Δ  |
 |:-------|:-----|:-----|:--|
-|ckanr   |0.6.0 |0.7.0 |*  |
-|rlang   |NA    |1.1.0 |*  |
-|vctrs   |NA    |0.5.2 |*  |
+|ckanr   |0.7.0 |1.0.0 |*  |
+|curl    |NA    |8.2.0 |*  |
+|DBI     |NA    |1.4.0 |*  |
+|Rcpp    |NA    |1.1.2 |*  |
+|stringi |NA    |1.8.9 |*  |
 
 # Revdeps
+
+## Failed to check (1)
+
+|package |version |error |warning |note |
+|:-------|:-------|:-----|:-------|:----|
+|One4All |?       |      |        |     |
