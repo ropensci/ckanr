@@ -1,7 +1,8 @@
 ## Test environments
 
 * local: R 4.6.1, Ubuntu 24.04 (x86_64-pc-linux-gnu), source tarball,
-  `R CMD check --as-cran --no-manual`
+  `devtools::check(remote = TRUE, manual = TRUE)` against a local CKAN 2.12
+* win-builder: R-devel
 * GitHub Codespaces: Devcontainer with a disposable CKAN 2.9, 2.10, 2.11,
   or 2.12 instance
 * GitHub Actions, ubuntu-latest: R-release against CKAN 2.9, 2.10, 2.11,
@@ -12,7 +13,11 @@
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes
+0 errors | 0 warnings | 1 note
+
+The note is the expected maintainer change (see below). The local check
+with `manual = TRUE` built the PDF manual and passed the HTML manual check.
+win-builder (R-devel) reported 0 errors and 0 warnings with the same note.
 
 Mocked offline tests run on CRAN without a network connection or a CKAN
 instance: 582 expectations run and 81 skip. Tests that need a live CKAN
