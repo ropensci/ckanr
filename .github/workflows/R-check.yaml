@@ -23,10 +23,18 @@ jobs:
       fail-fast: false
       matrix:
         config:
-        - { os: windows-latest, r: 'release'}
+        # Windows and macOS rows mirror the CRAN check flavors that do not
+        # need a CKAN instance. CRAN also checks r-patched-linux, Debian
+        # clang, and Fedora clang/gcc; GitHub runners do not provide those
+        # R builds, and ckanr has no compiled code, so they add little.
+        - { os: windows-latest, r: 'release'}   # r-release-windows-x86_64
+        - { os: windows-latest, r: 'devel'}     # r-devel-windows-x86_64
+        - { os: windows-latest, r: 'oldrel'}    # r-oldrel-windows-x86_64
         # TODO: back to 'release' once RSPM serves working R 4.6 macOS
         # binaries again (readxl and sf archives fail to extract).
-        - { os: macOS-latest, r: '4.5'}
+        - { os: macOS-latest, r: '4.5'}         # r-release-macos-arm64
+        - { os: macOS-latest, r: 'oldrel'}      # r-oldrel-macos-arm64
+        - { os: macos-15-intel, r: '4.5'}       # r-release-macos-x86_64
         # - { os: ubuntu-latest, r: 'release', ckan-version: '2.7', ckan-pg-version: '2.7', solr-version: 2.7}
         # - { os: ubuntu-latest, r: 'release', ckan-version: '2.8', ckan-pg-version: '2.8', solr-version:'2.8'}
         - { os: ubuntu-latest, r: 'release', ckan-version: '2.9-py3.9', ckan-pg-version: '2.9', solr-version: '2.9-solr9-spatial', collab: true, plugins: "stats text_view image_view resource_proxy datastore envvars"}
