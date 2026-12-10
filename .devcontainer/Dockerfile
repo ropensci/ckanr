@@ -17,7 +17,9 @@ RUN echo 'options(repos = c(P3M = "https://packagemanager.posit.co/cran/__linux_
 # vignettes, justfile). These are runtime system libraries backing the R
 # dependency closure: libgdal/libgeos/libproj/libsqlite3 (sf), libudunits2
 # (units, via sf), libxml2 (xml2), fontconfig/freetype/fribidi/harfbuzz
-# (systemfonts/textshaping, via rmarkdown), pandoc (vignettes, README.Rmd).
+# (systemfonts/textshaping, via rmarkdown), pandoc (vignettes, README.Rmd),
+# and libmongoc (mongolite, a dependency of the One4All reverse dependency;
+# without it revdepcheck skips One4All because mongolite fails to build).
 # Deliberately NOT installed: r-cran-* debs (dead weight: R only looks in
 # /usr/local/lib/R/site-library, so every R package comes from P3M below),
 # cmake (no source builds; P3M binaries verified), gdal-bin (CLI tools
@@ -28,8 +30,8 @@ RUN echo 'options(repos = c(P3M = "https://packagemanager.posit.co/cran/__linux_
 RUN apt-get update && \
     apt-get -y install --no-install-recommends \
     libfontconfig1-dev libfreetype6-dev libfribidi-dev libharfbuzz-dev \
-    libgdal-dev libgeos-dev libproj-dev libsqlite3-dev libudunits2-dev \
-    libxml2-dev pandoc && \
+    libgdal-dev libgeos-dev libmongoc-dev libproj-dev libsqlite3-dev \
+    libudunits2-dev libxml2-dev pandoc && \
     rm -rf /var/lib/apt/lists/*
 
 # Install R packages from P3M binaries into /usr/local/lib/R/site-library
