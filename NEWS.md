@@ -1,31 +1,32 @@
-ckanr 1.0.0
-===========
+# ckanr 1.0.0
 
-### MAINTENANCE
+## Minor improvements and fixes
 
-* Replace the remaining `TODO` stubs in the DBI layer: `dbCallProc()`,
-  `dbCommit()`, and `dbRollback()` now fail with explicit "not supported"
-  messages, and `summary()` on a `CKANResult` reports the statement, fields,
-  and fetch progress.
+* `dbCallProc()`, `dbCommit()`, and `dbRollback()` now fail with an explicit
+  "not supported" error. `summary()` on a `CKANResult` now reports the
+  statement, fields, and fetch progress.
+* `read.table()` is now imported from utils, which fixes an R CMD check NOTE.
+
+## Internal changes
+
+* Add a pre-commit configuration that runs the Air R formatter (`air-format`)
+  and standard hygiene hooks on changed files. Run `pre-commit install` once
+  per clone to enable it.
 * Add offline tests for the read-only dplyr write path (`copy_to()`) and for
-  `dplyr::collect()` running through the DBI layer.
-* Run the mocked offline tests on CRAN instead of skipping them.
+  `dplyr::collect()` through the DBI layer.
+* Add tests to increase test coverage and prepare ckanr for a CKAN 3.0 test
+  target.
 * Export `TEST_DPLYR_INTERFACE` from the devcontainer attach script so the
-  dplyr interface tests run locally instead of skipping.
-* Add a pre-commit configuration that runs the Air R formatter
-  (`air-format`) and standard hygiene hooks on changed files.
-  Run `pre-commit install` once per clone to enable it.
+  dplyr interface tests run locally.
 * Format the R sources, tests, and vignettes with Air.
-* Add tests to increase test coverage. This prepares ckanr for moving the testing target to CKAN 3.0.
-* Slim the devcontainer image by switching to the r-ver base, removing
-  unused system packages, and pinning the base image and tool versions.
-* Import `read.table()` from utils to fix an R CMD check NOTE.
 * Pin the Imports and Suggests versions to the versions currently installed.
+* Run the mocked offline tests on CRAN instead of skipping them.
+* Slim the devcontainer image by switching to the r-ver base, removing unused
+  system packages, and pinning the base image and tool versions.
 
-ckanr 0.9.0
-===========
+# ckanr 0.9.0
 
-### BUG FIXES
+## Bug fixes
 
 * Refresh the DataStore DBI and dbplyr integration for the dbplyr 2nd-edition
   interface. Use `dplyr::tbl()` with a `CKANConnection` as the primary
@@ -50,7 +51,7 @@ ckanr 0.9.0
   fallback that preserves the remaining rows without adding a dependency
   (#180).
 
-### DOCS
+## Documentation
 
 * Rewrote package prose (help pages, README, vignette, NEWS) in plain language. No facts changed.
 * Added `ds_search()` examples for selecting fields and filtering several fields
@@ -60,17 +61,16 @@ ckanr 0.9.0
   (#233), thanks @sboots.
 * Added a vignette example for listing all datasets in an organization (#183).
 
-### MAINTENANCE
+## Maintenance
 
 * Replaced the `magrittr` dependency with the native R pipe (#213).
 * Added support for external resource URLs in `resource_update()` and
   `resource_patch()` (#232).
 * Added the remaining CKAN 2.11 and 2.12 API wrappers (#238).
 
-ckanr 0.8.1
-===========
+# ckanr 0.8.1
 
-### MAINTENANCE
+## Maintenance
 
 * Change the default CKAN URL to <https://demo.ckan.org/>
 * Update servers(), thanks @nn-at (#176)
@@ -78,10 +78,9 @@ ckanr 0.8.1
   development tooling. Contributors need only the modern tidy-eval stack
   (#93)
 
-ckanr 0.8.0
-===========
+# ckanr 0.8.0
 
-### NEW FEATURES
+## New features
 This release adds the remaining endpoints of the CKAN 2.11 API.
 
 * Add dataset collaborator helpers `package_collaborator_list()`, `package_collaborator_list_for_user()`, `package_collaborator_create()`, and `package_collaborator_delete()`.
@@ -94,7 +93,7 @@ This release adds the remaining endpoints of the CKAN 2.11 API.
 * Add sysadmin-only vocabulary helpers (`vocabulary_list()`, `vocabulary_show()`, `vocabulary_create()`, `vocabulary_update()`, `vocabulary_delete()`) plus `tag_autocomplete()`. They complete the tag discovery toolkit.
 * Add the admin and operations toolkit: task-status maintenance (`task_status_*()`), term translations, runtime config editing, Redis/RQ job controls, API token lifecycle helpers, and diagnostic wrappers for `status_show()`/`help_show()`.
 
-### TESTS
+## Tests
 
 * Add integration coverage for collaborator and membership endpoints. Tests skip
   when the target CKAN instance lacks the relevant feature flags.
@@ -109,47 +108,44 @@ This release adds the remaining endpoints of the CKAN 2.11 API.
 * Cover the new vocabulary lifecycle and `tag_autocomplete()` helpers. Tests skip when the configured CKAN user lacks sysadmin rights.
 * Exercise the admin/ops helpers with sysadmin-gated tests. They verify task-status roundtrips, term translations, config changes, job management, API tokens, and diagnostics. Tests skip when the test key lacks sufficient privileges.
 
-### MAINTENANCE
+## Maintenance
 
 * Add file `.github/copilot-instructions.md` to allow GenAI to reason over the codebase.
   The file also helps human contributors.
 
-ckanr 0.7.1
-===========
+# ckanr 0.7.1
 
-### NEW FEATURES
+## New features
 
 * `ckan_fetch()`, `read_session()` and `fetch_GET()` now
   support parquet files, thanks @hannaboe (#217)
 
-### MAINTENANCE
+## Maintenance
 
 * A devcontainer provides a disposable CKAN instance for testing.
   It replaces an external CKAN instance and GitHub secrets for testing.
   It offers CKAN v2.9-2.11 (#216 #212)
 * New maintainer @florianm
 
-ckanr 0.7.0
-===========
+# ckanr 0.7.0
 
-### NEW FEATURES
+## New features
 
 * `resource_update()` allows update of resource extra fields by making the `path` parameter optional (#175) thanks @nicholsn
 
-### MINOR IMPROVEMENTS
+## Minor improvements and fixes
 
 * `revision_list` and `package_revision_list` return `NULL` instead of error for CKAN 2.9+ (#200)
 * fix notes and warnings from CRAN package check results (#195)
 
-ckanr 0.6.0
-===========
+# ckanr 0.6.0
 
-### NEW FEATURES
+## New features
 
 * `resource_create()`, `package_update()`, and `package_patch()` gain parameter `http_method`. It passes to `as.ckan_package()` internally, but it does not affect the HTTP request for the main point of the function (#163), thanks @hannaboe
 * gains new function `organization_purge()` to purge an organization (which requires sysadmin) (#166) thanks @nicholsn
 
-### MINOR IMPROVEMENTS
+## Minor improvements and fixes
 
 * update URLs for known CKAN instances behind the `servers()` function (#162) (#167) (#170)
 * .Rbuildignore README.md and vignettes (#171)
@@ -159,17 +155,15 @@ ckanr 0.6.0
 * updated docs for `package_create()` and `group_create()` - change `groups` parameter description to explain what kind of input is expected (#168)
 * updated docs for `package_update()` and `resource_update()` - illustrate possible data loss when updating with incomplete package metadata (#108)
 
+# ckanr 0.5.0
 
-ckanr 0.5.0
-===========
-
-### NEW FEATURES
+## New features
 
 * `package_create()` gains parameter `private` (boolean) (#145)
 * add support for resource extras. `resource_create()` and `resource_update()` gain new parameter `extras`, while `resource_patch()` function doesn't change but gains an example of adding an extra (#149) (#150) thanks @nicholsn
 * `package_patch()` gains `extras` parameter (#94) see also (#147)
 
-### MINOR IMPROVEMENTS
+## Minor improvements and fixes
 
 * replace httr with crul throughout package (#86) (#151)
 * use markdown for docs (#148)
@@ -177,21 +171,19 @@ ckanr 0.5.0
 * `servers()` gains two additional CKAN urls (#155)
 * `package_show()` calls `as.ckan_package()` within it, which calls `package_show()`. This is fixed (#127)
 
-### BUG FIXES
+## Bug fixes
 
 * Fix `resource_search()` and `tag_search`. They allow a query of length more than 1 (#153)
 * Fix `print.ckan_package`. It handles results from `package_search()` with a named list of locale specific results (#152)
 
+# ckanr 0.4.0
 
-ckanr 0.4.0
-===========
-
-### NEW FEATURES
+## New features
 
 * `ckan_fetch()` gains parameter `key` for a CKAN API key. If given, the API key is now included in the request headers (#133, #122), thanks @sharlagelfand
 * `ckan_fetch()` gains ability to read xls/xlsx files with multiple sheets (#135), thanks @sharlagelfand
 
-### MINOR IMPROVEMENTS
+## Minor improvements and fixes
 
 * `ckan_fetch()` now sets `stringsAsFactors = FALSE` when reading data (#141) (#142) thanks @LVG77 @sharlagelfand
 * in `ckan_fetch()`, use `basename(x)` instead of `gsub(paste0(tempdir(), "/"), "", x)`, to get file path (#140), thanks @sharlagelfand
@@ -200,11 +192,9 @@ ckanr 0.4.0
 * Fix `ckan_fetch()` examples that were not working (#134), thanks @sharlagelfand
 * Fix parsing of CKAN version numbers with new internal fxn `parse_version_number()`. It parses CKAN version numbers with patch and dev versions (#136), thanks @sharlagelfand
 
+# ckanr 0.3.0
 
-ckanr 0.3.0
-===========
-
-### NEW FEATURES
+## New features
 
 * new package author Sharla Gelfand !!!
 * new functions for users: `user_create()` and `user_delete()` (#82)
@@ -215,7 +205,7 @@ ckanr 0.3.0
 * gains function `ckan_version()` to get version info for a CKAN instance
 * gains methods for creating a CKAN remote instance as a dplyr backend: gains `src_ckan()` and its s3 methods `tbl` and `src_tbls`, `sql_translate_env`. In addition gains the S3 methods `db_begin`, `db_explain`, `db_has_table`, `db_insert_into`, `db_query_fields`, `db_query_rows`
 
-### MINOR IMPROVEMENTS
+## Minor improvements and fixes
 
 * fix some tests (#62)
 * fix to `ds_create()` to properly format body with json data (#85) thanks @mattfullerton
@@ -231,17 +221,15 @@ ckanr 0.3.0
 * CKAN API key standardization: `key` parameter is now in all fxns that make http requests. `url` and `key` params follow that order across all functions (#122) (#124)
 * repair ORCID links in DESCRIPTION file (#124) by Florian
 
-### BUG FIXES
+## Bug fixes
 
 * fix to `resource_create()`: `upload` param was inappropriately a required param (#75) thanks @mingbogo
 * Fix `resource_update()`. The date in `last_modified` in the request body converts to character (#96), thanks @jasonajones73. The date format is fixed (#119), by @florianm
 * Fix `ckan_fetch()`. It uses `sf` instead of `maptools`. `ckan_fetch` parses xlsx files and xls files (#114) (#115) thanks @sharlagelfand
 * Fix `package_search()`. This route fails if parameters that did not exist in the CKAN instance are given. The code removes parameters as needed from query params. It pings the CKAN instance for its version (#120)
 
+# ckanr 0.1.0
 
-ckanr 0.1.0
-===========
-
-### NEW FEATURES
+## New features
 
 * Released to CRAN.
