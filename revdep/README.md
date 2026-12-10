@@ -25,9 +25,3 @@
 |stringi |NA    |1.8.9 |*  |
 
 # Revdeps
-
-## Failed to check (1)
-
-|package |version |error |warning |note |
-|:-------|:-------|:-----|:-------|:----|
-|One4All |?       |      |        |     |

@@ -43,10 +43,10 @@ Old maintainer:
 ## Reverse dependencies
 
 `revdepcheck` compared the CRAN (0.7.0) and development (1.0.0) versions
-against the two reverse dependencies. 'opendatatoronto' 0.1.6 passed with
-no new problems. 'One4All' 0.5 was not checked: it failed to install in the
-checking environment because its dependency 'mongolite' needs the 'mongoc'
-system library, which was not available.
+against both reverse dependencies. 'opendatatoronto' 0.1.6 and 'One4All'
+0.5 pass with no new problems. 'One4All' reports one note about a missing
+`R (>= 4.1.0)` dependency for its use of the native pipe; the CRAN version
+produces the same note.
 
 Both packages call only stable client functions (`ckanr_setup()`,
 `package_show()`, `package_search()`, `package_list_current()`,
