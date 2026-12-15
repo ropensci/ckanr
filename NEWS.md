@@ -1,3 +1,5 @@
+# ckanr (development version)
+
 # ckanr 1.0.0
 
 ## Minor improvements and fixes
